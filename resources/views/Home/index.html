@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Game Dock</title>
+    <style>
+        :root {
+            --primary-red: #fa0505;
+            --accent-red: #f42b0c;
+            --text-dark: #1e293b;
+            --text-red: #f70404;
+            --background-light: #f5f7fa;
+        }
+
+        /* Global Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: sans-serif; /* A more common font for web */
+            line-height: 1.6;
+        }
+
+        /* --- NEW: Header & Navigation Styles --- */
+        .header {
+            background-color: var(--text-dark); /* Dark header background */
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            position: sticky; /* Keeps header visible on scroll */
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-light); /* White logo text */
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .logo span {
+            color: var(--accent-orange); /* Highlighted 'Dock' */
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 30px; /* Space between links */
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Optional: Add a subtle underline effect */
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions .cart-btn {
+            background-color: var(--accent-orange);
+            color: var(--text-light);
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-actions .cart-btn:hover {
+            background-color: var(--primary-blue);
+        }
+        /* --- END: Header & Navigation Styles --- */
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-orange));
+            color: var(--text-light);
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        /* ... (Rest of your existing styles below) ... */
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .hero .cta-btn {
+            background-color: var(--text-light);
+            color: var(--accent-orange);
+            font-weight: bold;
+            padding: 14px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .hero .cta-btn:hover {
+            background-color: var(--accent-orange);
+            color: var(--text-light);
+            transform: translateY(-3px);
+        }
+
+        /* Categories */
+        .categories {
+            padding: 80px 20px;
+            background-color: var(--background-light);
+            text-align: center;
+        }
+
+        .categories h2 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .category-card h3 {
+            margin: 20px 0 10px;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .category-card a {
+            display: inline-block;
+            background: var(--accent-orange);
+            color: rgb(216, 24, 24);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .category-card a:hover {
+            background: var(--primary-blue);
+        }
+
+        /* Featured Games */
+        .featured {
+            padding: 80px 20px;
+            text-align: center;
+            background: white;
+        }
+
+        .featured h2 {
+            font-size: 2.5rem;
+            color: var(--accent-orange);
+            font-weight: 700;
+            margin-bottom: 50px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .game-card {
+            background: var(--background-light);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .game-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .game-card h4 {
+            margin: 15px 0 5px;
+            color: var(--text-dark);
+        }
+
+        .game-card p {
+            color: gray;
+            margin-bottom: 10px;
+        }
+
+        .game-card button {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .game-card button:hover {
+            background: var(--accent-orange);
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--primary-blue);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--text-light);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-card h4 {
+            color: var(--accent-orange);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #f1f5f9;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <a href="#" class="logo">Game<span>Dock</span></a>
+
+    <nav>
+        <ul class="nav-menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">New Releases</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="#" class="cart-btn">🛒 Cart (0)</a>
+    </div>
+</header>
+<section class="hero">
+    <h1>Welcome to Game Dock</h1>
+    <p>Your one-stop destination for gaming CDs, digital keys, and collector editions.</p>
+    <a href="#" class="cta-btn">Shop Now</a>
+</section>
+
+<section class="categories">
+    <h2>Explore Our Categories</h2>
+    <div class="category-grid">
+        <div class="category-card">
+            <img src="images/Xbox_logo.png." alt="Xbox Games">
+            <h3>Xbox Games</h3>
+            <a href="ProductPage/XboxPage.html">Shop Xbox</a>
+
+        </div>
+
+        <div class="category-card">
+            <img src="images/PS_LOGO.png" alt="PlayStation Games">
+            <h3>PlayStation Games</h3>
+            <a href="ProductPage/PlayStationPage.html">Shop PlayStation</a>
+        </div>
+
+        <div class="category-card">
+            <img src="images/N_Logo.png" alt="Nintendo Games">
+            <h3>Nintendo Games</h3>
+            <a href="ProductPage/Nintendo.html">Shop Nintendo</a>
+        </div>
+
+        <div class="category-card">
+            <img src="images/Card_logo.png" alt="Game Cards">
+            <h3>Game Cards</h3>
+            <a href="ProductPage/card.html">Buy Cards</a>
+        </div>
+    </div>
+</section>
+
+<section class="featured">
+    <h2>Top Selling Games</h2>
+    <div class="game-grid">
+        <div class="game-card">
+            <img src="images/FIFA_PS.jpg" alt="FIFA 26">
+            <h4>FIFA 26</h4>
+            <p>$39</p>
+            <button>Buy Now</button>
+        </div>
+        <div class="game-card">
+            <img src="images/Mario_K_S.jpg" alt="Mario Kart ">
+            <h4>Mario Kart</h4>
+            <p>$29</p>
+            <button>Buy Now</button>
+        </div>
+        <div class="game-card">
+            <img src="images/NBA_2K26_XBOX.jpg" alt="NBA 2k26">
+            <h4>NBA 2k26 </h4>
+            <p>$49</p>
+            <button>Buy Now</button>
+        </div>
+        <div class="game-card">
+            <img src="images/MC_PS.jpg" alt="Minecraft">
+            <h4>Minecraft </h4>
+            <p>$19</p>
+            <button>Buy Now</button>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Why Choose Game Dock?</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h4>🎮 Instant Access</h4>
+            <p>Purchase and start playing immediately with digital delivery.</p>
+        </div>
+        <div class="feature-card">
+            <h4>💳 Secure Payments</h4>
+            <p>All transactions are encrypted and protected.</p>
+        </div>
+        <div class="feature-card">
+            <h4>🌍 Global Shipping</h4>
+            <p>We deliver physical copies and accessories worldwide.</p>
+        </div>
+        <div class="feature-card">
+            <h4>🏆 Loyalty Rewards</h4>
+            <p>Earn points and get exclusive discounts on your next purchase.</p>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
