@@ -5,7 +5,7 @@
 @section('content')
 <section class="new-releases-section py-5">
     <div class="container">
-        <h2 class="text-center text-primary fw-bold mb-5">Latest Game Releases</h2>
+        <h2 class="text-center text-primary fw-bold mb-5">Latest Releases</h2>
 
         <div class="row g-4">
             <!-- 🎮 Playstation Cards -->
@@ -15,7 +15,7 @@
 
             <div class="col-sm-6 col-md-4 col-lg-3">
                 <div class="card bg-dark text-white border-0 shadow-sm h-100 text-center">
-                    <img src="{{ asset('images/$20_PS_Card.jpg') }}" class="card-img-top" alt="$10 Playstation Card">
+                    <img src="{{ asset('images/$20_PS_Card.jpg') }}" class="card-img-top" alt="$20 Playstation Card">
                     <div class="card-body">
                         <h5 class="card-title">$10 Playstation Card</h5>
                         <p class="fw-bold text-primary">$10</p>

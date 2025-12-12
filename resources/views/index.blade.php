@@ -64,7 +64,7 @@
                     <img src="{{ asset('images/FIFA_PS.jpg') }}" class="img-fluid mb-3" alt="FIFA 26">
                     <h4>FIFA 26</h4>
                     <p class="text-muted">$39</p>
-                    <a href="{{ url('/product-detail') }}" class="btn btn-primary">Buy Now</a>
+                    <a href="{{ url('/products') }}" class="btn btn-primary">Buy Now</a>
                 </div>
             </div>
 
@@ -73,7 +73,7 @@
                     <img src="{{ asset('images/Mario_K_S.jpg') }}" class="img-fluid mb-3" alt="Mario Kart">
                     <h4>Mario Kart</h4>
                     <p class="text-muted">$29</p>
-                    <a href="{{ url('/product-detail') }}" class="btn btn-primary">Buy Now</a>
+                    <a href="{{ url('/products') }}" class="btn btn-primary">Buy Now</a>
                 </div>
             </div>
 
@@ -82,7 +82,7 @@
                     <img src="{{ asset('images/NBA_2K26_XBOX.jpg') }}" class="img-fluid mb-3" alt="NBA 2K26">
                     <h4>NBA 2K26</h4>
                     <p class="text-muted">$49</p>
-                    <a href="{{ url('/product-detail') }}" class="btn btn-primary">Buy Now</a>
+                    <a href="{{ url('/products') }}" class="btn btn-primary">Buy Now</a>
                 </div>
             </div>
 
@@ -91,7 +91,7 @@
                     <img src="{{ asset('images/MC_PS.jpg') }}" class="img-fluid mb-3" alt="Minecraft">
                     <h4>Minecraft</h4>
                     <p class="text-muted">$19</p>
-                    <a href="{{ url('/product-detail') }}" class="btn btn-primary">Buy Now</a>
+                    <a href="{{ url('/products') }}" class="btn btn-primary">Buy Now</a>
                 </div>
             </div>
 

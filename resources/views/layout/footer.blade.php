@@ -31,6 +31,7 @@
                 <h5 class="fw-bold mb-3">Customer Service</h5>
                 <ul class="list-unstyled">
                     <li><a href="{{ url('/contact') }}" class="text-light text-decoration-none d-block mb-2">Contact Us</a></li>
+<li><a href="{{ url('/customer-feedback') }}" class="text-light text-decoration-none d-block mb-2">Customer Feedback</a></li>
                     <li><a href="#" class="text-light text-decoration-none d-block mb-2">FAQ</a></li>
                     <li><a href="#" class="text-light text-decoration-none d-block mb-2">Order Tracking</a></li>
                     <li><a href="#" class="text-light text-decoration-none d-block mb-2">Return Policy</a></li>

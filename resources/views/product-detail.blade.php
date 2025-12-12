@@ -10,7 +10,7 @@
             <!-- Product Image -->
             <div class="col-md-6 text-center">
                 <div class="product-image shadow-sm rounded-4 p-3 bg-dark-subtle">
-                    <img src="{{ asset('images/PS5.jpg') }}" class="img-fluid rounded-4" alt="Playstation 5">
+                    <img src="{{ asset('images/PS5.jpg') }}" class="img-fluid rounded-4" alt="Playstation 5 Console ">
                 </div>
             </div>
 

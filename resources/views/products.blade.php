@@ -60,7 +60,7 @@
                 <div class="card text-center">
                     <img src="{{ asset('images/FIFA_PS.jpg') }}" class="card-img-top" alt="FIFA 2k26">
                     <div class="card-body">
-                        <h5 class="card-title">Fifa 26</h5>
+                        <h5  class="card-title text-black">Fifa 26</h5>
                         <p class="card-text">$39</p>
                         <a href="{{ url('/cart') }}" class="btn btn-outline-primary">Buy Now</a>
                     </div>
